@@ -3,7 +3,7 @@ title: 'Copilot Configuration Basics'
 description: 'Learn how to configure GitHub Copilot at user, workspace, and repository levels to optimize your AI-assisted development experience.'
 authors:
   - GitHub Copilot Learning Hub Team
-lastUpdated: 2026-09-22
+lastUpdated: 2026-12-11
 estimatedReadingTime: '10 minutes'
 tags:
   - configuration
@@ -830,6 +830,10 @@ copilot --no-sandbox -p "Set up development environment with system tools"
 ```
 
 These flags apply only to the current invocation — your persisted sandbox preference remains unchanged.
+
+To set filesystem sandbox rules per operating system, use `sandbox.userPolicy.filesystem.platforms` in your CLI settings with separate Windows, Linux, and macOS entries. To trust a custom CA for sandboxed commands behind a TLS-intercepting proxy, set `sandbox.userPolicy.network.extraCaCertificates`.
+
+Other recent CLI conveniences: `copilot sessions list` (with `--json` for scripts) lists local or remote sessions without opening the interactive CLI; `voice.language` tells voice dictation which language to expect; the `transparentBackground` setting in `/settings` keeps your terminal's background while using the GitHub theme; and `/settings` lets you opt in to programmatic tool calling (off by default, applied after restart). If skill information is shortened because it exceeds the prompt budget, Copilot CLI warns you and points to `SKILL_CHAR_BUDGET` to adjust the limit.
 
 **`allowDevToolAccess` sandbox setting**: When the sandbox is enabled, this setting grants sandboxed builds access to toolchain caches, registries, config files, and installs (npm cache, pip cache, Go module cache, etc.) so builds work without extra setup. Set it to `false` in `/settings` to opt out if you want a stricter sandbox that blocks all toolchain access. See [Compatibility and Migration Notes](#compatibility-and-migration-notes) if you have an older `allowDevToolCaches` value configured.
 

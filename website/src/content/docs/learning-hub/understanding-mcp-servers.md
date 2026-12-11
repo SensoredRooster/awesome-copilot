@@ -3,7 +3,7 @@ title: 'Understanding MCP Servers'
 description: 'Learn how Model Context Protocol servers extend GitHub Copilot with access to external tools, databases, and APIs.'
 authors:
   - GitHub Copilot Learning Hub Team
-lastUpdated: 2026-09-22
+lastUpdated: 2026-12-11
 estimatedReadingTime: '8 minutes'
 tags:
   - mcp
@@ -71,6 +71,13 @@ MCP servers are configured per-workspace. GitHub Copilot CLI discovers server de
 | `devcontainer.json` | Dev container | Available when running inside a container |
 
 > **Security**: Workspace MCP servers are loaded **only after folder trust is confirmed**. If you haven't explicitly trusted a folder, servers defined in its config files won't start — protecting you from malicious MCP server configurations in untrusted repositories.
+
+Two optional per-server settings are worth knowing about:
+
+- `workspaceIndependent: true` makes tools from eligible local MCP servers available faster across workspaces.
+- `oauthScopes` sets the OAuth scopes requested by a remote MCP server; you no longer need to also supply an `oauthClientId`.
+
+In `/config mcp`, press `i` on a Connector to see its documentation and upstream MCP endpoints when available.
 
 Example `.mcp.json` or `.vscode/mcp.json`:
 
