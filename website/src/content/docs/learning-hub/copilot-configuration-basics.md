@@ -663,6 +663,12 @@ The `/chronicle skills review` subcommand opens an interactive review flow for p
 
 This keeps you in control of skill evolution — the agent can propose skill improvements as it discovers reusable patterns, but nothing is applied until you explicitly approve each change.
 
+To list local or remote sessions without opening the interactive CLI, run `copilot sessions list`. Add `--json` for script-friendly output:
+
+```bash
+copilot sessions list --json
+```
+
 The `/diagnose` command analyzes the current session's logs and surfaces diagnostic information to help troubleshoot unexpected behavior, performance issues, or errors:
 
 ```
