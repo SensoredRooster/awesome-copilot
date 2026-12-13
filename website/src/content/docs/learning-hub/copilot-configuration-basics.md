@@ -421,6 +421,7 @@ CLI settings use **camelCase** naming. Key settings added in recent releases:
 |---------|-------------|
 | `includeCoAuthoredBy` | Include Co-authored-by trailer in commits |
 | `effortLevel` | Default reasoning effort level (`low`, `medium`, `high`) |
+| `reasoningSummary` | Choose automatic, concise, detailed, or no reasoning summaries |
 | `autoUpdatesChannel` | Update channel (`stable`, `preview`) |
 | `statusLine` | Show status line in the terminal UI |
 | `include_gitignored` | Include gitignored files in `@` file search |
