@@ -3,7 +3,7 @@ title: 'Copilot Configuration Basics'
 description: 'Learn how to configure GitHub Copilot at user, workspace, and repository levels to optimize your AI-assisted development experience.'
 authors:
   - GitHub Copilot Learning Hub Team
-lastUpdated: 2026-09-22
+lastUpdated: 2026-12-21
 estimatedReadingTime: '10 minutes'
 tags:
   - configuration
@@ -253,7 +253,7 @@ Guide users through creating, reviewing, and deploying infrastructure code.
 
 ### Reusable Skills
 
-Skills are self-contained folders that package reusable capabilities. Store them in `.github/skills/`.
+Skills are self-contained folders that package reusable capabilities. Store them in `.github/skills/`. Copilot CLI also loads project skills from `.copilot/skills/` in trusted workspaces.
 
 **Example skill** (`generate-tests/SKILL.md`):
 ```markdown
@@ -480,6 +480,14 @@ The `/settings` command opens an interactive dialog to browse and edit all user 
 The settings dashboard supports global search across settings and local resources — type to filter by name. Changes take effect immediately.
 
 To open the current session in VS Code, use `/code`.
+
+To give Copilot access to a folder outside your working directory, use `/add-dir`. Add `--save` to remember that access for future sessions in the same repository (some permission prompts offer this too):
+
+```
+/add-dir ../shared-lib --save   # allow and remember this folder
+/list-dirs                      # view allowed and saved folders
+/remove-dir ../shared-lib       # revoke access
+```
 
 The `/settings` command and the `/model` command both support **`--repo` and `--local` flags** for explicitly scoping which layer of settings you want to view or edit:
 
@@ -941,6 +949,8 @@ Run `/config` to open a dedicated sidebar configuration screen inside the CLI, g
 
 `/sandbox` can keep sandboxing enabled for the current session only, without changing your global setting. Sandboxed commands can use `HTTPS_PROXY` and `HTTP_PROXY` for host-rule traffic when no sandbox proxy is configured, and sandboxed git on github.com can use a `GITHUB_TOKEN` supplied through `credentials.envVars`. When sandboxed commands inherit your host proxy settings, `NO_PROXY` and `ALL_PROXY` are honored too.
 
+When MCP sandboxing is enabled, the built-in Computer Use tool is disabled by default. To allow it to run unsandboxed, opt in with the `sandbox.computerUseBypass` setting or from the `/sandbox` dialog.
+
 ### Assisted Permissions Guidance
 
 Assisted Permissions are available without enabling experimental mode. In Assisted permission mode, the `assistedApprovalInstructions` setting lets you supply your own guidance to the permission judge, so confirmation decisions reflect your team's norms (for example, which commands are always safe to run).
@@ -961,6 +971,8 @@ This section collects settings and behaviors that **changed or were renamed** in
 - **`/model` now scopes to the current session only.** Previously it changed both the session model and your global default together. Use `/config model` to change the default for future sessions.
 - **`allowDevToolCaches` was renamed to `allowDevToolAccess`.** If your settings file still sets `allowDevToolCaches`, it is silently ignored — update it to `allowDevToolAccess`.
 - **Sandbox auth settings moved from `sandbox.gitAuth`/`sandbox.ghAuth` to `sandbox.auth.git`/`sandbox.auth.gh`.** There is no automatic migration; the old keys are silently ignored, and SDK requests that still send them are rejected as invalid.
+- **Sandboxed shells isolate the GitHub CLI config (`GH_CONFIG_DIR`).** If sandboxed commands relied on reading your existing `gh` sign-in, enable `sandbox.auth.gh`.
+- **Malformed `settings.json` is no longer silently ignored.** The CLI reports errors for malformed files and warns about invalid settings; non-interactive runs exit with an error, so check settings files used in CI.
 - **`worktreeBaseRef` now defaults to `HEAD` for all worktree-creation paths.** The `--worktree` startup flag previously defaulted to branching from the remote default branch instead.
 - **Sandbox local network access is now allowed by default.** Earlier releases blocked localhost and private-network access from sandboxed commands. Current releases allow it, so commands can reach local services; turn off **Allow local network** in `/sandbox` if you want the stricter isolation. Linux sandboxing also requires `slirp4netns`, `nsenter`, `iptables`, `ip6tables`, `iptables-restore`, and `ip6tables-restore` on `PATH`.
 - **`copilot plugins` lost its cross-kind flags.** The `--kind`, `--scope`, `--mcp`, and `--skill` flags were removed; `copilot plugins list` is now an alias of `copilot plugin list` and reports only plugins. Scripts using `copilot plugins install --skill [--scope project]` should switch to `copilot skill add [--project]`, and scripts reading `.plugins` from `copilot plugins list --json` should expect a flat array instead of the previous `{ plugins, errors }` object.
