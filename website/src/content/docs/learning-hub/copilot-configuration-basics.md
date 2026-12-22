@@ -3,7 +3,7 @@ title: 'Copilot Configuration Basics'
 description: 'Learn how to configure GitHub Copilot at user, workspace, and repository levels to optimize your AI-assisted development experience.'
 authors:
   - GitHub Copilot Learning Hub Team
-lastUpdated: 2026-09-22
+lastUpdated: 2026-12-22
 estimatedReadingTime: '10 minutes'
 tags:
   - configuration
@@ -253,7 +253,7 @@ Guide users through creating, reviewing, and deploying infrastructure code.
 
 ### Reusable Skills
 
-Skills are self-contained folders that package reusable capabilities. Store them in `.github/skills/`.
+Skills are self-contained folders that package reusable capabilities. Store them in `.github/skills/`. Copilot CLI also loads project skills from `.copilot/skills/` in trusted workspaces.
 
 **Example skill** (`generate-tests/SKILL.md`):
 ```markdown
@@ -786,6 +786,21 @@ gh copilot --effort high "Refactor the authentication module"
 ```
 
 Accepted values are `low`, `medium`, and `high`. You can also set a default via the `effortLevel` config setting.
+
+### Granting Access to Additional Folders
+
+Use `/add-dir` to let Copilot work with files outside the launch folder. Add `--save` to remember that access for future sessions in the same repository (some permission prompts offer this too):
+
+```
+/add-dir ../shared-lib          # allow for this session
+/add-dir ../shared-lib --save   # also remember for this repository
+/list-dirs                      # view allowed and saved folders
+/remove-dir ../shared-lib       # revoke access
+```
+
+Save only folders you're comfortable exposing to every future session in that repository.
+
+**Computer Use and sandboxing**: When MCP sandboxing is enabled, the built-in Computer Use tool is disabled by default. Enabling `sandbox.computerUseBypass` (also available in the `/sandbox` dialog and managed settings) lets it run *unsandboxed*, so turn it on only if you accept that tradeoff.
 
 ### CLI Startup Flags
 

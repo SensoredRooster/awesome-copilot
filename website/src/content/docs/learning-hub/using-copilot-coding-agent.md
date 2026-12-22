@@ -3,7 +3,7 @@ title: 'Using the Copilot Coding Agent'
 description: 'Learn how to use GitHub Copilot coding agent to autonomously work on issues, generate pull requests, and automate development tasks.'
 authors:
   - GitHub Copilot Learning Hub Team
-lastUpdated: 2026-05-13
+lastUpdated: 2026-12-22
 estimatedReadingTime: '12 minutes'
 tags:
   - coding-agent
@@ -358,7 +358,11 @@ Remote sessions also appear in the `--resume` picker, so you can reconnect to a 
 copilot --resume
 ```
 
-Since v1.0.47, `--resume` also surfaces **cloud agent sessions that haven't yet pushed any changes** to their branch — useful for connecting to a session early in its run, before it has committed anything.
+`--resume` also surfaces **cloud agent sessions that haven't yet pushed any changes** to their branch — useful for connecting to a session early in its run, before it has committed anything.
+
+### GitHub Environments in VS Code
+
+[GitHub environments](https://code.visualstudio.com/docs/agents/run/remote-agent-sessions#_github-environments) let you share your development machine so you can continue its agent sessions from another device, including GitHub Mobile. Unlike coding agent tasks, these sessions run on your machine, so it must stay online. Organization remote-control policy can block registering or adding an environment.
 
 ### Why Use Remote Control?
 
