@@ -3,7 +3,7 @@ title: 'Automating with Hooks'
 description: 'Learn how to use hooks to automate lifecycle events like formatting, linting, and governance checks during Copilot agent sessions.'
 authors:
   - GitHub Copilot Learning Hub Team
-lastUpdated: 2026-09-22
+lastUpdated: 2026-12-28
 estimatedReadingTime: '8 minutes'
 tags:
   - hooks
@@ -657,6 +657,7 @@ echo "Pre-commit checks passed ✅"
 This section collects behavior changes from past releases that may explain historical bugs or inconsistent-looking output — everything above describes current behavior.
 
 - **The `matcher` field bug fixes**: Before **v1.0.36**, `matcher` was silently ignored entirely, so hooks fired for all tool calls regardless of the regex. In **v1.0.63**, a follow-up bug affecting `postToolUse` matchers with pipe-separated patterns (e.g., `"matcher": "Edit|Write"`) was fixed; before that release, those matchers were silently dropped. If a hook using `matcher` doesn't fire selectively as expected, check the CLI version before troubleshooting the hook configuration.
+- **MCP tool names in `permissionRequest` hooks use `server-tool`.** From **v1.0.130** (in pre-release at the time of writing), `permissionRequest` hooks receive the same MCP tool name as tool-use hooks. Update matchers and scripts that expect `server/tool`.
 - **`postToolUse` used to also fire on tool failures.** Before **v1.0.15**, it fired for both successful and failed tool calls. It now only fires on success; failures are reported to the dedicated `postToolUseFailure` event. Migrate any failure-handling logic in a `postToolUse` hook to `postToolUseFailure`.
 
 ## Common Questions

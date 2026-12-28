@@ -3,7 +3,7 @@ title: 'Copilot Configuration Basics'
 description: 'Learn how to configure GitHub Copilot at user, workspace, and repository levels to optimize your AI-assisted development experience.'
 authors:
   - GitHub Copilot Learning Hub Team
-lastUpdated: 2026-09-22
+lastUpdated: 2026-12-28
 estimatedReadingTime: '10 minutes'
 tags:
   - configuration
@@ -253,7 +253,7 @@ Guide users through creating, reviewing, and deploying infrastructure code.
 
 ### Reusable Skills
 
-Skills are self-contained folders that package reusable capabilities. Store them in `.github/skills/`.
+Skills are self-contained folders that package reusable capabilities. Store them in `.github/skills/`. Copilot CLI also loads project skills from `.copilot/skills/` in trusted workspaces.
 
 **Example skill** (`generate-tests/SKILL.md`):
 ```markdown
@@ -492,6 +492,14 @@ The `/settings` command and the `/model` command both support **`--repo` and `--
 
 These flags mirror the **Repo** and **Repo (local)** scope tabs available in the `/settings` dashboard, giving you a unified place to see which settings are applied at each layer without ambiguity.
 
+To give the agent access to a folder outside your working directory, use `/add-dir`. Add `--save` to keep that access for future sessions in the same repository (eligible permission prompts offer this too):
+
+```
+/add-dir ../shared-lib --save   # grant and remember access
+/list-dirs                      # view allowed and saved folders
+/remove-dir                     # revoke access
+```
+
 GitHub Copilot CLI has two commands for managing session state, with distinct behaviours:
 
 | Command | Behaviour |
@@ -516,6 +524,8 @@ You can also name a session at startup with the `--name` flag, and resume it by 
 copilot --name "auth-refactor"          # start a session with a given name
 copilot --resume="auth-refactor"        # resume that session by name
 ```
+
+To reopen all the local sessions you had loaded when you last quit in the current folder, run `copilot --resume-all` (requires v1.0.130 or later, in pre-release at the time of writing).
 
 The `/session delete` command removes sessions you no longer need:
 
